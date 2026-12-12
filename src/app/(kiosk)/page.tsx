@@ -10,28 +10,28 @@ import {
 
 export default function KioskPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-stone-50 px-5 py-10 text-stone-950">
+    <main className="flex min-h-screen items-center justify-center bg-indigo-950 px-5 py-10 text-white">
       <section className="w-full max-w-xl">
         <header className="mb-8 flex items-center justify-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-2xl bg-emerald-800 text-white">
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-linear-to-br from-violet-500 to-fuchsia-700 text-white shadow-lg shadow-violet-950/50">
             <BookOpen aria-hidden="true" className="size-5" />
           </div>
           <div>
-            <p className="text-sm font-semibold tracking-wide text-emerald-900">
+            <p className="text-sm font-semibold tracking-wide text-violet-200">
               PERPUSTAKAAN
             </p>
-            <p className="text-xs text-stone-500">SMAN 2 Pasuruan</p>
+            <p className="text-xs text-indigo-200">SMAN 2 Pasuruan</p>
           </div>
         </header>
 
-        <Card>
+        <Card className="border-white/20 bg-white/10 text-white shadow-2xl shadow-black/20 backdrop-blur-md">
           <CardHeader className="text-center">
-            <p className="text-sm font-medium text-emerald-800">
+            <p className="text-sm font-medium text-violet-200">
               Selamat datang
             </p>
-            <CardTitle>Mulai dengan NIS</CardTitle>
-            <CardDescription>
-              Masukkan Nomor Induk Siswa untuk melanjutkan.
+            <CardTitle className="text-white">Masukkan NIS</CardTitle>
+            <CardDescription className="text-indigo-100">
+              Masukkan Nomor Induk Siswa untuk membuka formulir peminjaman.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -39,7 +39,7 @@ export default function KioskPage() {
           </CardContent>
         </Card>
 
-        <p className="mt-6 text-center text-xs text-stone-400">
+        <p className="mt-6 text-center text-xs text-indigo-200">
           Silakan minta bantuan petugas jika mengalami kendala.
         </p>
       </section>

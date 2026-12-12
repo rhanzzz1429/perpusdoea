@@ -11,7 +11,7 @@ Dokumen ini adalah kesepakatan antara Dev 1 (Kiosk), Dev 2 (Petugas), dan Dev 3 
 ## 1. `get_siswa_by_nis`
 Mencari data siswa berdasarkan NIS (untuk ditampilkan di layar konfirmasi kiosk).
 - **Pemakai:** Kiosk (Anon)
-- **Parameter:** `p_nis` (`text`)
+- **Parameter:** `nis_input: nis` (`text`)
 - **Return Type:** `jsonb` (Berisi `id`, `nis`, `full_name`) atau `null` jika tidak ada.
 - **Akses:** `anon`
 
