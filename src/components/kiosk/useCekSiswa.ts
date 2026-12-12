@@ -14,6 +14,11 @@ type LookupState =
   | { status: "found"; student: Siswa }
   | { status: "error"; message: string };
 
+type LookupRpc = (
+  functionName: "get_siswa_by_nis",
+  args: { nis_input: string },
+) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
+
 function isSiswa(value: unknown): value is Siswa {
   if (!value || typeof value !== "object") return false;
   const student = value as Record<string, unknown>;
@@ -22,6 +27,15 @@ function isSiswa(value: unknown): value is Siswa {
     typeof student.nis === "string" &&
     typeof student.full_name === "string"
   );
+}
+
+function parseSiswa(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
 }
 
 function mapRpcError(message: string) {
@@ -34,15 +48,14 @@ function mapRpcError(message: string) {
 
 export function useCekSiswa() {
   const [state, setState] = useState<LookupState>({ status: "idle" });
-  const supabase = createClient(); // Buat client di luar fungsi lookup
 
   async function lookup(nis: string) {
     setState({ status: "loading" });
     try {
-      // PERBAIKAN 1 & 2: Panggil menggunakan supabase.rpc, dan parameter nis_input
-      // @ts-ignore
-      const { data, error } = await supabase.rpc('get_siswa_by_nis', {
-        nis_input: nis,
+      const supabase = createClient();
+      const rpc = supabase.rpc as unknown as LookupRpc;
+      const { data, error } = await rpc.call(supabase, "get_siswa_by_nis", {
+        nis_input: nis.trim(),
       });
 
       if (error) {
@@ -50,13 +63,15 @@ export function useCekSiswa() {
         setState({ status: "error", message: mapRpcError(error.message) });
       } else if (data === null) {
         setState({ status: "error", message: "Siswa tidak terdaftar." });
-      } else if (isSiswa(data)) {
-        setState({ status: "found", student: data });
       } else {
-        setState({
-          status: "error",
-          message: "Data siswa tidak valid. Silakan coba lagi.",
-        });
+        const student = parseSiswa(data);
+        if (isSiswa(student)) setState({ status: "found", student });
+        else {
+          setState({
+            status: "error",
+            message: "Data siswa tidak valid. Silakan coba lagi.",
+          });
+        }
       }
     } catch (error) {
       console.error("Gagal memeriksa NIS:", error);
