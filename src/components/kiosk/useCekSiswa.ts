@@ -14,11 +14,6 @@ type LookupState =
   | { status: "found"; student: Siswa }
   | { status: "error"; message: string };
 
-type GetSiswaRpc = (
-  functionName: "get_siswa_by_nis",
-  args: { p_nis: string },
-) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
-
 function isSiswa(value: unknown): value is Siswa {
   if (!value || typeof value !== "object") return false;
   const student = value as Record<string, unknown>;
@@ -39,18 +34,19 @@ function mapRpcError(message: string) {
 
 export function useCekSiswa() {
   const [state, setState] = useState<LookupState>({ status: "idle" });
+  const supabase = createClient(); // Buat client di luar fungsi lookup
 
   async function lookup(nis: string) {
     setState({ status: "loading" });
     try {
-      const client = createClient();
-      // The generated database type has not included this contracted RPC yet.
-      const rpc = client.rpc as unknown as GetSiswaRpc;
-      const { data, error } = await rpc.call(client, "get_siswa_by_nis", {
-        p_nis: nis,
+      // PERBAIKAN 1 & 2: Panggil menggunakan supabase.rpc, dan parameter nis_input
+      // @ts-ignore
+      const { data, error } = await supabase.rpc('get_siswa_by_nis', {
+        nis_input: nis,
       });
 
       if (error) {
+        console.error("RPC Error:", error);
         setState({ status: "error", message: mapRpcError(error.message) });
       } else if (data === null) {
         setState({ status: "error", message: "Siswa tidak terdaftar." });
