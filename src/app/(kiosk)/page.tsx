@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import Image from "next/image";
 import { KioskForm } from "@/components/kiosk/KioskForm";
 import {
   Card,
@@ -10,12 +10,19 @@ import {
 
 export default function KioskPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-indigo-950 px-5 py-10 text-white">
-      <section className="w-full max-w-xl">
+    <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-indigo-950 px-5 py-10 text-white">
+      <Image
+        alt=""
+        className="object-cover"
+        fill
+        preload
+        sizes="100vw"
+        src="/suasana%20perpus.png"
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-indigo-950/55" />
+      <section className="relative z-10 w-full max-w-xl">
         <header className="mb-8 flex items-center justify-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-2xl bg-linear-to-br from-violet-500 to-fuchsia-700 text-white shadow-lg shadow-violet-950/50">
-            <BookOpen aria-hidden="true" className="size-5" />
-          </div>
+          <Image src="/Logo smada.png" alt="Logo smada" width={90} height={100} />
           <div>
             <p className="text-sm font-semibold tracking-wide text-violet-200">
               PERPUSTAKAAN
