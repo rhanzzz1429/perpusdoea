@@ -17,12 +17,15 @@ export function FormPeminjaman({ student }: { student: Siswa }) {
 
   useEffect(() => {
     if (state.status !== "success") return;
-    const timer = window.setTimeout(() => {
+    
+    const timer = setTimeout(() => {
       sessionStorage.removeItem("kiosk_student");
-      router.replace("/");
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, [router, state.status]);
+      // Gunakan window.location.href, bukan router.push
+      window.location.href = "/"; 
+    }, 3000); // Beri waktu 3 detik agar siswa bisa baca pesan sukses
+
+    return () => clearTimeout(timer);
+  }, [state.status]); // Hapus "router" dari dependency array
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,7 +36,7 @@ export function FormPeminjaman({ student }: { student: Siswa }) {
     <section id="form-peminjaman" className="flex min-h-screen items-center bg-indigo-950 px-5 py-20 text-white">
       <Card className="mx-auto w-full max-w-2xl border-white/25 bg-white/10 text-white shadow-2xl shadow-black/30 backdrop-blur-md">
         <CardHeader className="mb-7 text-center">
-          <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-700 shadow-lg">
+          <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-linear-to-br from-violet-500 to-fuchsia-700 shadow-lg">
             <BookOpen aria-hidden="true" className="size-7" />
           </div>
           <CardTitle className="text-2xl font-bold sm:text-3xl">Form Peminjaman Buku</CardTitle>
@@ -65,7 +68,7 @@ export function FormPeminjaman({ student }: { student: Siswa }) {
               {state.status === "error" && (
                 <p aria-live="polite" className="text-sm text-rose-200" role="alert">{state.message}</p>
               )}
-              <Button className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-700 to-fuchsia-600 text-base text-white shadow-lg hover:from-violet-800 hover:to-fuchsia-700" disabled={state.status === "submitting"} type="submit">
+              <Button className="h-12 w-full rounded-xl bg-linear-to-r from-violet-700 to-fuchsia-600 text-base text-white shadow-lg hover:from-violet-800 hover:to-fuchsia-700" disabled={state.status === "submitting"} type="submit">
                 {state.status === "submitting" ? <LoaderCircle className="animate-spin" /> : <Send />}
                 {state.status === "submitting" ? "Mengirim..." : "Submit Peminjaman"}
               </Button>
