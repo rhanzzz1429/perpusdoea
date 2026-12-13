@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BookOpen } from "lucide-react";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { LogoutButton } from "@/components/dashboard/LogoutButton";
 
 export const metadata: Metadata = {
   title: "Dashboard Petugas | Perpustakaan SMAN 2 Pasuruan",
@@ -24,7 +25,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               <p className="text-xs text-slate-500">Dashboard Petugas</p>
             </div>
           </div>
-          <DashboardNav />
+          <div className="flex flex-wrap items-center gap-3">
+            <DashboardNav />
+            <LogoutButton />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
