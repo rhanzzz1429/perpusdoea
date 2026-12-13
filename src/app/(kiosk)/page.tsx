@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { KioskForm } from "@/components/kiosk/KioskForm";
+import { KioskLockButton } from "@/components/kiosk/KioskLockButton";
 import {
   Card,
   CardContent,
@@ -7,10 +11,30 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/kiosk/card";
+import { useRouter } from "next/navigation";
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+
+function getKioskAuth() {
+  return sessionStorage.getItem("kiosk_auth") === "true";
+}
 
 export default function KioskPage() {
+  const router = useRouter();
+  const authorized = useSyncExternalStore(subscribe, getKioskAuth, () => false);
+
+  useEffect(() => {
+    if (!getKioskAuth()) router.replace("/kiosk-login");
+  }, [router]);
+
+  if (!authorized) return null;
+
   return (
     <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-indigo-950 px-5 py-10 text-white">
+      <KioskLockButton />
       <Image
         alt=""
         className="object-cover"
