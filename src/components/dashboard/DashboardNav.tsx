@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Kehadiran Hari Ini" },
+  { href: "/dashboard/peminjaman", label: "Peminjaman" },
   { href: "/dashboard/siswa", label: "Kelola Siswa" },
 ];
 
