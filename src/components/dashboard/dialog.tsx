@@ -19,7 +19,7 @@ function DialogContent({
       <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px]" />
       <DialogPrimitive.Popup
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-slate-200 bg-white p-6 shadow-xl outline-none",
+        "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 shadow-xl outline-none md:max-h-[calc(100dvh-2rem)] md:w-[calc(100%-2rem)] md:p-6",
           className,
         )}
         {...props}
@@ -67,7 +67,7 @@ function DialogDescription({
 function DialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn("mt-6 flex items-center justify-end gap-2", className)}
+      className={cn("mt-6 flex flex-col-reverse items-stretch gap-2 md:flex-row md:items-center md:justify-end", className)}
       {...props}
     />
   );

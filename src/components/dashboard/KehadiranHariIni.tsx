@@ -10,7 +10,7 @@ export function KehadiranHariIni() {
 
   return (
     <section className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
             Kehadiran Hari Ini
@@ -21,13 +21,13 @@ export function KehadiranHariIni() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
           <div className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-900">
             <UserCheck className="size-4 text-indigo-700" />
             <span>{items.length} Siswa Hadir</span>
           </div>
           <Button
-            className="h-9 border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-800"
+            className="h-9 w-full border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-800 md:w-auto"
             disabled={isLoading}
             onClick={() => void refresh()}
             type="button"

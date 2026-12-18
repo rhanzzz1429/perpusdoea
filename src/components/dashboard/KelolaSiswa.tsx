@@ -32,17 +32,17 @@ export function KelolaSiswa() {
 
   return (
     <section className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Kelola Siswa</h1>
           <p className="text-sm text-slate-500">Total {students.length} siswa terdaftar di perpustakaan.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" className="h-9 border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-50" onClick={() => setCsvOpen(true)} type="button">
+        <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row">
+          <Button variant="outline" className="h-9 w-full border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-50 md:w-auto" onClick={() => setCsvOpen(true)} type="button">
             <Upload className="size-4" />
             <span>Impor CSV</span>
           </Button>
-          <Button className="h-9 bg-indigo-700 text-white hover:bg-indigo-800" onClick={() => { setEditing(null); setFormOpen(true); }} type="button">
+          <Button className="h-9 w-full bg-indigo-700 text-white hover:bg-indigo-800 md:w-auto" onClick={() => { setEditing(null); setFormOpen(true); }} type="button">
             <Plus className="size-4" />
             <span>Tambah Siswa</span>
           </Button>
