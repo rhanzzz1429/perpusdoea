@@ -2,6 +2,7 @@
 
 import { AlertCircle, LoaderCircle, Pencil, Trash2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MobileSiswaCards } from "@/components/dashboard/MobileSiswaCards";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/dashboard/table";
@@ -47,49 +48,36 @@ export function TabelSiswa({
     );
   }
   return (
-    <Table>
-      <TableHeader className="bg-slate-50/80">
-        <TableRow className="hover:bg-slate-50/80">
-          <TableHead>Nama Siswa</TableHead>
-          <TableHead>NIS</TableHead>
-          <TableHead>Kelas</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Aksi</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {students.map((student) => (
-          <TableRow key={student.id}>
-            <TableCell className="font-medium text-slate-900">{student.full_name}</TableCell>
-            <TableCell className="font-mono text-xs text-slate-600">{student.nis}</TableCell>
-            <TableCell className="text-slate-600">{student.class_name}</TableCell>
-            <TableCell>
-              <span className={student.is_active
+    <>
+      <div className="space-y-3 p-3 md:hidden">
+        <MobileSiswaCards students={students} deletingId={deletingId} onEdit={onEdit} onDelete={onDelete} />
+      </div>
+      <div className="hidden md:block">
+        <Table>
+          <TableHeader className="bg-slate-50/80">
+            <TableRow className="hover:bg-slate-50/80">
+              <TableHead>Nama Siswa</TableHead><TableHead>NIS</TableHead><TableHead>Kelas</TableHead>
+              <TableHead>Status</TableHead><TableHead className="text-right">Aksi</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>{students.map((student) => (
+            <TableRow key={student.id}>
+              <TableCell className="font-medium text-slate-900">{student.full_name}</TableCell>
+              <TableCell className="font-mono text-xs text-slate-600">{student.nis}</TableCell>
+              <TableCell className="text-slate-600">{student.class_name}</TableCell>
+              <TableCell><span className={student.is_active
                 ? "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700"
                 : "rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600"}>
                 {student.is_active ? "Aktif" : "Nonaktif"}
-              </span>
-            </TableCell>
-            <TableCell className="text-right">
-              <div className="inline-flex items-center gap-1.5">
-                <Button size="icon-sm" variant="outline" onClick={() => onEdit(student)} title="Edit siswa" type="button">
-                  <Pencil className="size-3.5 text-indigo-700" />
-                </Button>
-                <Button
-                  size="icon-sm"
-                  variant="destructive"
-                  disabled={deletingId === student.id}
-                  onClick={() => onDelete(student)}
-                  title="Hapus siswa"
-                  type="button"
-                >
-                  <Trash2 className="size-3.5" />
-                </Button>
-              </div>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+              </span></TableCell>
+              <TableCell className="text-right"><div className="inline-flex items-center gap-1.5">
+                <Button size="icon-sm" variant="outline" onClick={() => onEdit(student)} title="Edit siswa" type="button"><Pencil className="size-3.5 text-indigo-700" /></Button>
+                <Button size="icon-sm" variant="destructive" disabled={deletingId === student.id} onClick={() => onDelete(student)} title="Hapus siswa" type="button"><Trash2 className="size-3.5" /></Button>
+              </div></TableCell>
+            </TableRow>
+          ))}</TableBody>
+        </Table>
+      </div>
+    </>
   );
 }

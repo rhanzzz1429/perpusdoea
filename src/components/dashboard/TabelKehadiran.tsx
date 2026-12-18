@@ -2,6 +2,7 @@
 
 import { AlertCircle, Clock, LoaderCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MobileKehadiranCards } from "@/components/dashboard/MobileKehadiranCards";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/dashboard/table";
@@ -59,28 +60,29 @@ export function TabelKehadiran({
     );
   }
   return (
-    <Table>
-      <TableHeader className="bg-slate-50/80">
-        <TableRow className="hover:bg-slate-50/80">
-          <TableHead>Nama Siswa</TableHead>
-          <TableHead>NIS</TableHead>
-          <TableHead className="text-right">Jam Kehadiran</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {items.map((item) => (
-          <TableRow key={item.id}>
-            <TableCell className="font-medium text-slate-900">{item.namaSiswa}</TableCell>
-            <TableCell className="font-mono text-xs text-slate-600">{item.nis}</TableCell>
-            <TableCell className="text-right">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-800">
-                <Clock className="size-3.5 text-indigo-700" />
-                {item.jamKehadiran}
-              </span>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <>
+      <div className="space-y-3 p-3 md:hidden"><MobileKehadiranCards items={items} /></div>
+      <div className="hidden md:block">
+        <Table>
+          <TableHeader className="bg-slate-50/80">
+            <TableRow className="hover:bg-slate-50/80">
+              <TableHead>Nama Siswa</TableHead><TableHead>NIS</TableHead>
+              <TableHead className="text-right">Jam Kehadiran</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>{items.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell className="font-medium text-slate-900">{item.namaSiswa}</TableCell>
+              <TableCell className="font-mono text-xs text-slate-600">{item.nis}</TableCell>
+              <TableCell className="text-right">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-800">
+                  <Clock className="size-3.5 text-indigo-700" />{item.jamKehadiran}
+                </span>
+              </TableCell>
+            </TableRow>
+          ))}</TableBody>
+        </Table>
+      </div>
+    </>
   );
 }
