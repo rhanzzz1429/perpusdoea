@@ -2,13 +2,15 @@
 
 import { LockKeyhole } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { lockKiosk as revokeKioskSession } from "@/app/(kiosk)/kiosk-login/actions";
 import { Button } from "@/components/ui/button";
 
 export function KioskLockButton({ position = "right" }: { position?: "left" | "right" }) {
   const router = useRouter();
 
-  function lockKiosk() {
-    sessionStorage.clear();
+  async function lockKiosk() {
+    sessionStorage.removeItem("kiosk_student");
+    await revokeKioskSession();
     router.replace("/kiosk-login");
   }
 

@@ -1,8 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isValidKioskSession, KIOSK_SESSION_COOKIE } from "@/app/(kiosk)/kiosk-login/kioskAuth";
 import type { Database } from "@/lib/supabase/types";
 
 export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname === "/" || request.nextUrl.pathname === "/peminjaman") {
+    const valid = await isValidKioskSession(
+      request.cookies.get(KIOSK_SESSION_COOKIE)?.value,
+      process.env.KIOSK_COOKIE_SECRET,
+    );
+    if (!valid) return NextResponse.redirect(new URL("/kiosk-login", request.url));
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -35,5 +45,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/", "/peminjaman", "/dashboard/:path*"],
 };
