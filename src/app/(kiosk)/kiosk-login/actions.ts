@@ -19,6 +19,9 @@ export async function unlockKiosk(pin: string): Promise<
 > {
   const expectedPin = process.env.KIOSK_PIN;
   const signingSecret = process.env.KIOSK_COOKIE_SECRET;
+  console.log("[KIOSK DEBUG] KIOSK_PIN terbaca:", process.env.KIOSK_PIN ? "ADA" : "UNDEFINED");
+  console.log("[KIOSK DEBUG] panjang secret:", process.env.KIOSK_COOKIE_SECRET?.length ?? 0);
+  console.log("[KIOSK DEBUG] input pin length:", pin.length);
   if (!expectedPin || !signingSecret || signingSecret.length < 32) {
     console.error("Kiosk authentication requires KIOSK_PIN and a 32-character KIOSK_COOKIE_SECRET.");
     return { ok: false, message: "Layanan kiosk belum siap. Hubungi petugas." };
