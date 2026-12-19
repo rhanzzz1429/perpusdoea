@@ -31,7 +31,7 @@ export function StudentConfirmation({
       <div className="grid gap-3 sm:grid-cols-2">
         <Button
           disabled={confirming}
-          className="h-12 rounded-xl bg-emerald-800 text-base text-white hover:bg-emerald-900"
+          className="h-12 rounded-xl bg-blue-800 text-base text-white hover:bg-blue-900"
           onClick={onConfirm}
           type="button"
         >
@@ -39,7 +39,7 @@ export function StudentConfirmation({
         </Button>
         <Button
           disabled={confirming}
-          className="h-12 rounded-xl text-base"
+          className="h-12 rounded-xl bg-gray-800 text-base text-white hover:bg-gray-900"
           onClick={onReject}
           type="button"
           variant="outline"
