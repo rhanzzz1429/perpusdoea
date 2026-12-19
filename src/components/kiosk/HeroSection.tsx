@@ -1,9 +1,11 @@
-import { ArrowDown, BookOpen } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import Image from "next/image";
+import { KioskLogoutButton } from "@/components/kiosk/KioskLogoutButton";
 
 export function HeroSection() {
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden bg-indigo-950 px-6 text-white">
+      <KioskLogoutButton />
       <Image
         alt=""
         className="object-cover"

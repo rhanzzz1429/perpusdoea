@@ -1,81 +1,68 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, Keyboard, LoaderCircle } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/kiosk/input";
+import { StudentConfirmation } from "@/components/kiosk/StudentConfirmation";
+import { KioskNisForm } from "@/components/kiosk/KioskNisForm";
 import { useCekSiswa } from "@/components/kiosk/useCekSiswa";
+import { createClient } from "@/lib/supabase/client";
 
 export function KioskForm() {
   const router = useRouter();
-  const inputRef = useRef<HTMLElement>(null);
   const [nis, setNis] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [attendanceError, setAttendanceError] = useState("");
   const { state, lookup, reset } = useCekSiswa();
 
-  useEffect(() => {
-    if (state.status === "idle") inputRef.current?.focus();
-  }, [state.status]);
+  async function confirmStudent() {
+    if (state.status !== "found" || confirming) return;
+    setConfirming(true);
+    setAttendanceError("");
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.rpc("record_attendance", {
+        p_student_id: state.student.id,
+      });
+      if (error) throw new Error(error.message);
+      sessionStorage.setItem("kiosk_student", JSON.stringify(state.student));
+      router.replace("/peminjaman");
+    } catch (error) {
+      console.error("Gagal mencatat kehadiran:", error);
+      setAttendanceError("Kehadiran gagal dicatat. Periksa koneksi lalu coba lagi.");
+    } finally {
+      setConfirming(false);
+    }
+  }
 
-  useEffect(() => {
-    if (state.status !== "found") return;
-    sessionStorage.setItem("kiosk_student", JSON.stringify(state.student));
-    router.replace("/peminjaman");
-  }, [router, state]);
+  function rejectStudent() {
+    setAttendanceError("");
+    setNis("");
+    reset();
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void lookup(nis);
   }
 
-  return (
-    <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-indigo-100" htmlFor="nis">
-              Nomor Induk Siswa (NIS)
-            </label>
-            <Input
-              className="text-sm font-medium text-indigo-900"
-              ref={inputRef}
-              autoComplete="off"
-              disabled={state.status === "loading" || state.status === "found"}
-              id="nis"
-              inputMode="numeric"
-              name="nis"
-              onValueChange={(value) => {
-                setNis(value);
-                if (state.status === "error") reset();
-              }}
-              placeholder="Masukkan NIS Anda"
-              required
-              value={nis}
-            />
-          </div>
-          <Button
-            className="h-12 w-full rounded-xl bg-linear-to-r from-violet-700 to-fuchsia-600 text-base text-white hover:from-violet-800 hover:to-fuchsia-700"
-            disabled={state.status === "loading" || state.status === "found"}
-            size="lg"
-            type="submit"
-          >
-            {state.status === "loading" ? (
-              <>
-                <LoaderCircle aria-hidden="true" className="mr-2 size-4 animate-spin" />
-                Memeriksa NIS...
-              </>
-            ) : (
-              <>
-                {state.status === "found" ? "Membuka formulir..." : "Lanjutkan"}
-                <ArrowRight aria-hidden="true" className="ml-1 size-4" />
-              </>
-            )}
-          </Button>
-          <p aria-live="polite" className="min-h-5 text-center text-sm text-rose-300" role="alert">
-            {state.status === "error" ? state.message : ""}
-          </p>
-          <div className="flex items-center justify-center gap-2 text-sm text-indigo-200">
-            <Keyboard aria-hidden="true" className="size-4" />
-            <span>Tekan Enter untuk melanjutkan</span>
-          </div>
-    </form>
-  );
+  if (state.status === "found") {
+    return <StudentConfirmation
+      student={state.student}
+      confirming={confirming}
+      errorMessage={attendanceError}
+      onConfirm={() => void confirmStudent()}
+      onReject={rejectStudent}
+    />;
+  }
+
+  return <KioskNisForm
+    nis={nis}
+    loading={state.status === "loading"}
+    errorMessage={state.status === "error" ? state.message : ""}
+    onNisChange={(value) => {
+      setNis(value);
+      if (state.status === "error") reset();
+    }}
+    onSubmit={handleSubmit}
+  />;
 }

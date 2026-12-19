@@ -5,14 +5,16 @@ import type { Siswa } from "@/components/kiosk/useCekSiswa";
 
 type StudentConfirmationProps = {
   student: Siswa;
-  confirmed: boolean;
+  confirming: boolean;
+  errorMessage: string;
   onConfirm: () => void;
   onReject: () => void;
 };
 
 export function StudentConfirmation({
   student,
-  confirmed,
+  confirming,
+  errorMessage,
   onConfirm,
   onReject,
 }: StudentConfirmationProps) {
@@ -25,21 +27,18 @@ export function StudentConfirmation({
         </h2>
         <p className="mt-1 text-sm text-stone-500">NIS {student.nis}</p>
       </div>
-      {confirmed && (
-        <p className="text-sm font-medium text-emerald-800">
-          Identitas berhasil dikonfirmasi.
-        </p>
-      )}
+      {errorMessage && <p role="alert" className="text-sm text-red-700">{errorMessage}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         <Button
-          aria-pressed={confirmed}
+          disabled={confirming}
           className="h-12 rounded-xl bg-emerald-800 text-base text-white hover:bg-emerald-900"
           onClick={onConfirm}
           type="button"
         >
-          Ini saya
+          {confirming ? "Mencatat kehadiran..." : "Ini saya"}
         </Button>
         <Button
+          disabled={confirming}
           className="h-12 rounded-xl text-base"
           onClick={onReject}
           type="button"
