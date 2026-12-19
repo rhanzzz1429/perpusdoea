@@ -25,7 +25,7 @@ export default function PeminjamanPage() {
   if (!authorized) return null;
   return (
     <>
-      <KioskLockButton />
+      <KioskLockButton position="left" />
       <PeminjamanFlow />
     </>
   );

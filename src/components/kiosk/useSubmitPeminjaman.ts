@@ -9,10 +9,6 @@ type SubmitState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 type RpcResult = { data: unknown; error: { message: string } | null };
-type AttendanceRpc = (
-  name: "record_attendance",
-  args: { p_student_id: string },
-) => PromiseLike<RpcResult>;
 type LoanRpc = (
   name: "create_loan",
   args: { p_student_id: string; p_book_title: string; p_book_author: string | null; p_idempotency_key: string },
@@ -39,12 +35,6 @@ export function useSubmitPeminjaman() {
     setState({ status: "submitting" });
     try {
       const client = createClient();
-      const attendanceRpc = client.rpc as unknown as AttendanceRpc;
-      const attendance = await attendanceRpc.call(client, "record_attendance", {
-        p_student_id: student.id,
-      });
-      if (attendance.error) throw new Error(attendance.error.message);
-
       if (title.trim()) {
         idempotencyKey.current ??= crypto.randomUUID();
         const loanRpc = client.rpc as unknown as LoanRpc;
