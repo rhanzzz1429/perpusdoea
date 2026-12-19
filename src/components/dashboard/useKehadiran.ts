@@ -5,7 +5,6 @@ import { createClient } from "@/lib/supabase/client";
 import {
   formatWibDateLabel,
   formatWibTime,
-  getTodayWibIso,
 } from "@/components/dashboard/formatWib";
 
 export type KehadiranItem = {
@@ -31,17 +30,21 @@ export function useKehadiran() {
   useEffect(() => {
     let active = true;
     const now = new Date();
+    const todayWIB = now.toLocaleDateString("en-CA", {
+      timeZone: "Asia/Jakarta",
+    });
     async function load() {
       try {
         const supabase = createClient();
         const { data, error } = await supabase
           .from("attendance")
           .select("id, created_at, students(full_name, nis)")
-          .eq("attended_on", getTodayWibIso(now))
+          .eq("attended_on", todayWIB)
           .order("created_at", { ascending: false });
         if (!active) return;
         setTanggalLabel(formatWibDateLabel(now));
         if (error) {
+          console.error("Gagal memuat data kehadiran:", error);
           setErrorMessage("Gagal memuat data kehadiran. Pastikan Anda sudah login.");
           setItems([]);
         } else {
@@ -57,8 +60,9 @@ export function useKehadiran() {
             }),
           );
         }
-      } catch {
+      } catch (error) {
         if (!active) return;
+        console.error("Tidak dapat terhubung ke server saat memuat kehadiran:", error);
         setTanggalLabel(formatWibDateLabel(now));
         setErrorMessage("Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.");
         setItems([]);

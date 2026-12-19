@@ -43,7 +43,7 @@ export function useRiwayat(from: string, to: string) {
         if (!active) return;
         const mappedVisits = visitResult.map((row) => {
           const student = studentName(row.students);
-          return { id: row.id, ...student, checkedInAt: field(row, "checked_in_at") || row.created_at };
+          return { id: row.id, ...student, checkedInAt: row.created_at };
         });
         setVisits(mappedVisits.sort((a, b) => Date.parse(b.checkedInAt) - Date.parse(a.checkedInAt)));
         const now = new Date();
@@ -75,7 +75,8 @@ export function useRiwayat(from: string, to: string) {
 async function fetchVisits(supabase: ReturnType<typeof createClient>, from: string, to: string) {
   const rows = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
-    let query = supabase.from("attendance").select("*, students(full_name, nis)").order("id").range(offset, offset + PAGE_SIZE - 1);
+    let query = supabase.from("attendance").select("*, students(full_name, nis)")
+      .order("created_at", { ascending: false }).range(offset, offset + PAGE_SIZE - 1);
     if (from) query = query.gte("attended_on", from);
     if (to) query = query.lte("attended_on", to);
     const { data, error } = await query;
