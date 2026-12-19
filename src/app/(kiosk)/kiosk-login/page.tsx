@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { unlockKiosk } from "@/app/(kiosk)/kiosk-login/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,14 +12,13 @@ export default function KioskLoginPage() {
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const expectedPin = process.env.NEXT_PUBLIC_KIOSK_PIN ?? "CIHUYY";
-    if (pin !== expectedPin) {
-      setError("PIN Kiosk salah. Silakan coba lagi.");
+    const result = await unlockKiosk(pin);
+    if (!result.ok) {
+      setError(result.message);
       return;
     }
-    sessionStorage.setItem("kiosk_auth", "true");
     router.replace("/");
   }
 
